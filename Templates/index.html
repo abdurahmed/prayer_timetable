@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ timetable_title }}</title>
+
+    <style>
+        :root {
+            --ink: #171717;
+            --muted: #626262;
+            --line: #dedede;
+            --paper: #ffffff;
+            --soft: #f6f6f4;
+            --charcoal: #111111;
+            --red: #b20f1a;
+            --red-dark: #7f0b12;
+            --gold: #d2a94c;
+            --green: #476a56;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--soft);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.45;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .top-strip {
+            background: var(--charcoal);
+            color: #f3f3f3;
+            font-size: 0.82rem;
+        }
+
+        .top-strip__inner,
+        .site-header__inner,
+        .main,
+        .site-footer__inner {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+        }
+
+        .top-strip__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 38px;
+        }
+
+        .top-links {
+            display: flex;
+            gap: 16px;
+            white-space: nowrap;
+        }
+
+        .site-header {
+            background: var(--paper);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .site-header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 22px 0;
+        }
+
+        .brand {
+            display: grid;
+            gap: 2px;
+        }
+
+        .brand__name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.55rem, 3vw, 2.25rem);
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .brand__meta {
+            color: var(--muted);
+            font-size: 0.88rem;
+            text-transform: uppercase;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .nav a {
+            border: 1px solid var(--line);
+            padding: 9px 12px;
+        }
+
+        .nav a:first-child {
+            background: var(--red);
+            border-color: var(--red);
+            color: #ffffff;
+        }
+
+        .ticker {
+            background: var(--red-dark);
+            color: #ffffff;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .ticker__inner {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 42px;
+            font-size: 0.92rem;
+        }
+
+        .ticker__label {
+            background: var(--charcoal);
+            padding: 5px 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+        }
+
+        .main {
+            padding: 28px 0 42px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.12fr) minmax(320px, 0.88fr);
+            min-height: 470px;
+            background:
+                linear-gradient(135deg, rgba(17, 17, 17, 0.94), rgba(127, 11, 18, 0.9)),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 16px);
+            color: #ffffff;
+            border-bottom: 5px solid var(--gold);
+        }
+
+        .hero__copy {
+            padding: clamp(26px, 5vw, 54px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .eyebrow {
+            color: #f3d27f;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        h1 {
+            max-width: 740px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.2rem, 5vw, 4.25rem);
+            line-height: 1.02;
+            letter-spacing: 0;
+        }
+
+        .hero__text {
+            max-width: 680px;
+            color: #e9e3dc;
+            font-size: clamp(1rem, 1.8vw, 1.15rem);
+        }
+
+        .hero__lead {
+            display: grid;
+            gap: 22px;
+        }
+
+        .hero__actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            font-weight: 700;
+        }
+
+        .button--primary {
+            background: #ffffff;
+            color: var(--red-dark);
+            border-color: #ffffff;
+        }
+
+        .hero__next {
+            width: min(680px, 100%);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-left: 5px solid var(--gold);
+            padding: clamp(18px, 3vw, 26px);
+        }
+
+        .hero__next .next-prayer {
+            border: 0;
+            padding: 0;
+        }
+
+        .hero__next .next-prayer__label {
+            color: #f3d27f;
+        }
+
+        .hero__next .next-prayer__name,
+        .hero__next .next-prayer__time {
+            color: #ffffff;
+        }
+
+        .hero__next .next-prayer__time {
+            font-size: clamp(2.2rem, 5vw, 4.25rem);
+        }
+
+        .hero__meta-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: min(680px, 100%);
+        }
+
+        .hero__meta-item {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 14px 16px;
+        }
+
+        .hero__meta-label {
+            color: #f3d27f;
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hero__meta-value {
+            display: block;
+            margin-top: 5px;
+            font-size: 1.12rem;
+            font-weight: 800;
+        }
+
+        .hadeeth-panel {
+            background: rgba(255, 255, 255, 0.96);
+            color: var(--ink);
+            margin: clamp(18px, 3vw, 32px);
+            padding: clamp(20px, 3vw, 30px);
+            align-self: stretch;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.28);
+        }
+
+        .hadeeth-panel__label {
+            color: var(--red);
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hadeeth-panel__title {
+            margin-top: 10px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 4.6vw, 3.9rem);
+            line-height: 1;
+        }
+
+        .hadeeth-panel__text {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 24px 0;
+            color: #333333;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.35rem, 2.7vw, 2.2rem);
+            line-height: 1.18;
+        }
+
+        .hadeeth-panel__reference {
+            color: var(--muted);
+            font-weight: 800;
+        }
+
+        .date-block {
+            display: grid;
+            gap: 6px;
+        }
+
+        .date-block__day {
+            color: var(--red);
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .date-block__date {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.1rem, 6vw, 4.2rem);
+            line-height: 1;
+        }
+
+        .date-block__hijri {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .next-prayer {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            padding: 20px 0;
+        }
+
+        .next-prayer__label {
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .next-prayer__value {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .next-prayer__name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            line-height: 1;
+        }
+
+        .next-prayer__time {
+            color: var(--red);
+            font-weight: 800;
+            font-size: clamp(1.6rem, 4vw, 2.8rem);
+        }
+
+        .today-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 26px;
+        }
+
+        .prayer-card {
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 14px;
+            min-height: 118px;
+            display: grid;
+            align-content: space-between;
+            gap: 12px;
+        }
+
+        .prayer-card.is-next {
+            border-color: var(--red);
+            box-shadow: inset 4px 0 0 var(--red);
+        }
+
+        .prayer-card__name {
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .prayer-card__times {
+            display: grid;
+            gap: 5px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .prayer-card__jamaah {
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 1.35rem;
+        }
+
+        .section {
+            margin-top: 30px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+        }
+
+        .section__header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 16px;
+            padding: 22px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section__header h2 {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.5rem, 3vw, 2.1rem);
+        }
+
+        .section__header p {
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .summary-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-bottom: 1px solid var(--line);
+        }
+
+        .summary-item {
+            padding: 18px 22px;
+            border-right: 1px solid var(--line);
+        }
+
+        .summary-item:last-child {
+            border-right: 0;
+        }
+
+        .summary-item__label {
+            color: var(--muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .summary-item__value {
+            margin-top: 6px;
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .full-table {
+            min-width: 1040px;
+            font-size: 0.9rem;
+        }
+
+        .full-table th,
+        .full-table td {
+            padding: 11px 10px;
+            border-bottom: 1px solid #eeeeee;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .full-table th {
+            background: #f1f1ef;
+            color: #444444;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .full-table td:nth-child(1),
+        .full-table td:nth-child(2),
+        .full-table td:nth-child(3) {
+            text-align: left;
+        }
+
+        .today-row {
+            background: #fff4f4;
+            font-weight: 700;
+            box-shadow: inset 4px 0 0 var(--red);
+        }
+
+        .note {
+            padding: 18px 22px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .empty-state {
+            padding: 40px 22px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+        }
+
+        .site-footer {
+            background: var(--charcoal);
+            color: #e9e9e9;
+            padding: 26px 0;
+        }
+
+        .site-footer__inner {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .site-header__inner,
+            .top-strip__inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav {
+                width: 100%;
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hadeeth-panel {
+                margin-top: 0;
+            }
+
+            .today-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .summary-list {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-item {
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .summary-item:last-child {
+                border-bottom: 0;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .top-links {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .ticker__inner {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+            .main {
+                width: min(100% - 20px, 1180px);
+                padding-top: 16px;
+            }
+
+            .hero__copy,
+            .hadeeth-panel {
+                padding: 20px;
+            }
+
+            .hadeeth-panel {
+                margin: 0;
+            }
+
+            .next-prayer__value {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero__meta-row {
+                grid-template-columns: 1fr;
+            }
+
+            .today-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section__header {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .summary-item,
+            .note {
+                padding: 16px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="top-strip">
+        <div class="top-strip__inner">
+            <span>The Salafi Masjid, Wright St, Small Heath, Birmingham B10 9SP</span>
+            <nav class="top-links" aria-label="Utility links">
+                <a href="https://www.wrightstreetmosque.com/" target="_blank" rel="noreferrer">Main Website</a>
+                <a href="https://www.wrightstreetmosque.com/category/prayer-timetables/" target="_blank" rel="noreferrer">Prayer Timetables</a>
+            </nav>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" href="#today">
+                <span class="brand__name">The Salafi Masjid</span>
+                <span class="brand__meta">Prayer timetable</span>
+            </a>
+
+            <nav class="nav" aria-label="Primary navigation">
+                <a href="#today">Today</a>
+                <a href="#month">Full Timetable</a>
+                <a href="#notes">Notes</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="ticker">
+        <div class="ticker__inner">
+            <span class="ticker__label">Latest</span>
+            <span>{{ timetable_title }}</span>
+        </div>
+    </div>
+
+    <main class="main">
+        {% if current_row %}
+        <section class="hero" id="today">
+            <div class="hero__copy">
+                <div class="hero__lead">
+                    <p class="eyebrow">Today at Wright Street</p>
+                    <h1>{{ current_row.day }} {{ current_row.gregorian_day }} {{ current_row.gregorian_month }}</h1>
+                    <p class="hero__text">
+                        {{ current_row.hijri_day }} {{ current_row.hijri_month }}. Jamaa'ah times are shown from the current monthly timetable.
+                    </p>
+
+                    {% if next_prayer %}
+                    <div class="hero__next" aria-label="Next prayer">
+                        <div class="next-prayer">
+                            <div class="next-prayer__label">Next Prayer</div>
+                            <div class="next-prayer__value">
+                                <span class="next-prayer__name">{{ next_prayer.name }}</span>
+                                <span class="next-prayer__time">{{ next_prayer.time }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="hero__meta-row">
+                        <div class="hero__meta-item">
+                            <span class="hero__meta-label">Hijri Date</span>
+                            <span class="hero__meta-value">{{ current_row.hijri_day }} {{ current_row.hijri_month }}</span>
+                        </div>
+                        <div class="hero__meta-item">
+                            <span class="hero__meta-label">Sunrise</span>
+                            <span class="hero__meta-value">{{ current_row.sunrise }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__actions">
+                    <a class="button button--primary" href="#month">View Full Timetable</a>
+                    <a class="button" href="https://www.wrightstreetmosque.com/category/prayer-timetables/" target="_blank" rel="noreferrer">Source Timetables</a>
+                </div>
+            </div>
+
+            <aside class="hadeeth-panel" aria-label="Daily hadeeth">
+                <div>
+                    <div class="hadeeth-panel__label">Daily Hadeeth</div>
+                    <h2 class="hadeeth-panel__title">{{ daily_hadeeth.title }}</h2>
+                </div>
+
+                <p class="hadeeth-panel__text">{{ daily_hadeeth.text }}</p>
+
+                <p class="hadeeth-panel__reference">{{ daily_hadeeth.reference }}</p>
+            </aside>
+        </section>
+
+        <section class="today-grid" aria-label="Today's prayer times">
+            {% for prayer in today_schedule %}
+            <article class="prayer-card {% if prayer.is_next %}is-next{% endif %}">
+                <div class="prayer-card__name">{{ prayer.name }}</div>
+                <div class="prayer-card__times">
+                    {% if prayer.start %}
+                    <span>Start {{ prayer.start }}</span>
+                    {% else %}
+                    <span>Jamaa'ah only</span>
+                    {% endif %}
+                    <span class="prayer-card__jamaah">{{ prayer.jamaah }}</span>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+        {% else %}
+        <section class="empty-state">
+            <h1>Prayer Timetable</h1>
+            <p>No row was found for today's Gregorian date in the current JSON file.</p>
+        </section>
+        {% endif %}
+
+        <section class="section" id="month">
+            <div class="section__header">
+                <div>
+                    <h2>Monthly Timetable</h2>
+                    <p>{{ timetable_title }}</p>
+                </div>
+                <a class="button" href="#today">Back to Today</a>
+            </div>
+
+            {% if prayer_timetable %}
+            <div class="summary-list" aria-label="Timetable summary">
+                <div class="summary-item">
+                    <div class="summary-item__label">Month</div>
+                    <div class="summary-item__value">{{ prayer_timetable[0].gregorian_month }}</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item__label">Rows</div>
+                    <div class="summary-item__value">{{ prayer_timetable|length }} days</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-item__label">Current Hijri</div>
+                    <div class="summary-item__value">
+                        {% if current_row %}{{ current_row.hijri_month }}{% else %}Unavailable{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="table-wrap">
+                <table class="full-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Hijri</th>
+                            <th>Gregorian</th>
+                            <th>Fajr Start</th>
+                            <th>Fajr Jamaa'ah</th>
+                            <th>Sunrise</th>
+                            <th>Dhuhr Start</th>
+                            <th>Dhuhr Jamaa'ah</th>
+                            <th>Asr Start</th>
+                            <th>Asr Jamaa'ah</th>
+                            <th>Maghrib</th>
+                            <th>Isha Start</th>
+                            <th>Isha Jamaa'ah</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for row in prayer_timetable %}
+                        <tr class="{% if row.gregorian_day|int == todays_day %}today-row{% endif %}">
+                            <td>{{ row.day }}</td>
+                            <td>{{ row.hijri_day }} {{ row.hijri_month }}</td>
+                            <td>{{ row.gregorian_day }} {{ row.gregorian_month }}</td>
+                            <td>{{ row.fajr_start }}</td>
+                            <td>{{ row.fajr_jamaah }}</td>
+                            <td>{{ row.sunrise }}</td>
+                            <td>{{ row.dhuhr_start }}</td>
+                            <td>{{ row.dhuhr_jamaah }}</td>
+                            <td>{{ row.asr_start }}</td>
+                            <td>{{ row.asr_jamaah }}</td>
+                            <td>{{ row.maghrib_jamaah }}</td>
+                            <td>{{ row.isha_start }}</td>
+                            <td>{{ row.isha_jamaah }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="note" id="notes">
+                Prayer times are taken from the published Wright Street monthly timetable. The timetable is an approximate guide and should be treated in line with the source masjid notes.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <span>The Salafi Masjid, Wright Street</span>
+            <span>Small Heath, Birmingham B10 9SP</span>
+        </div>
+    </footer>
+</body>
+</html>

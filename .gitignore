@@ -1,0 +1,20 @@
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# macOS specific files
+.DS_Store
+
+# Jupyter notebook checkpoints and test notebook
+.ipynb_checkpoints/
+Scripts/test.ipynb
+
+# Environment variables / secrets
+.env
+
+# Flask cache/debug leftovers
+.instance/
