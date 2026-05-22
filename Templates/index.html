@@ -246,6 +246,30 @@
             font-size: clamp(2.2rem, 5vw, 4.25rem);
         }
 
+        .inline-icon {
+            display: inline-block;
+            font-size: 0.95em;
+            line-height: 1;
+            margin-right: 6px;
+            vertical-align: -0.05em;
+        }
+
+        .next-prayer__countdown {
+            color: #f4ead7;
+            font-size: clamp(0.98rem, 1.6vw, 1.18rem);
+            font-weight: 800;
+            margin-top: 8px;
+        }
+
+        .next-prayer__current-time {
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-top: 16px;
+            padding-top: 14px;
+        }
+
         .hero__meta-row {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -271,6 +295,22 @@
             margin-top: 5px;
             font-size: 1.12rem;
             font-weight: 800;
+        }
+
+        .back-to-top {
+            align-items: center;
+            background: var(--charcoal);
+            color: #ffffff;
+            display: inline-flex;
+            font-weight: 800;
+            gap: 8px;
+            margin-top: 24px;
+            min-height: 42px;
+            padding: 10px 15px;
+        }
+
+        .back-to-top:hover {
+            background: var(--red-dark);
         }
 
         .hadeeth-panel {
@@ -301,13 +341,31 @@
         }
 
         .hadeeth-panel__text {
-            border-top: 1px solid var(--line);
-            border-bottom: 1px solid var(--line);
-            padding: 24px 0;
+            margin: 0;
             color: #333333;
             font-family: Georgia, "Times New Roman", serif;
-            font-size: clamp(1.35rem, 2.7vw, 2.2rem);
-            line-height: 1.18;
+            font-size: clamp(1rem, 1.6vw, 1.35rem);
+            line-height: 1.35;
+        }
+
+        .hadeeth-panel__body {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            gap: 14px;
+            padding: 22px 0;
+        }
+
+        .hadeeth-panel__text--arabic {
+            direction: rtl;
+            font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+            text-align: right;
+        }
+
+        .hadeeth-panel__text--english {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+            line-height: 1.45;
         }
 
         .hadeeth-panel__reference {
@@ -672,27 +730,36 @@
                     </p>
 
                     {% if next_prayer %}
-                    <div class="hero__next" aria-label="Next prayer">
-                        <div class="next-prayer">
-                            <div class="next-prayer__label">Next Prayer</div>
-                            <div class="next-prayer__value">
-                                <span class="next-prayer__name">{{ next_prayer.name }}</span>
-                                <span class="next-prayer__time">{{ next_prayer.time }}</span>
-                            </div>
-                        </div>
-                    </div>
+	                    <div class="hero__next" aria-label="Next prayer">
+	                        <div class="next-prayer">
+		                            <div class="next-prayer__label"><span class="inline-icon" aria-hidden="true">🕒</span>Next Prayer</div>
+		                            <div class="next-prayer__value">
+		                                <span class="next-prayer__name">{{ next_prayer.name }}</span>
+		                                <span class="next-prayer__time">{{ next_prayer.time }}</span>
+		                            </div>
+		                            <div class="next-prayer__current-time" data-current-time></div>
+			                            <div
+			                                class="next-prayer__countdown"
+			                                data-next-prayer-countdown
+			                                data-next-prayer-name="{{ next_prayer.name }}"
+			                                data-next-prayer-time="{{ next_prayer.time }}"
+			                            >
+			                                Calculating time remaining...
+			                            </div>
+			                        </div>
+		                    </div>
                     {% endif %}
 
-                    <div class="hero__meta-row">
-                        <div class="hero__meta-item">
-                            <span class="hero__meta-label">Hijri Date</span>
-                            <span class="hero__meta-value">{{ current_row.hijri_day }} {{ current_row.hijri_month }}</span>
-                        </div>
-                        <div class="hero__meta-item">
-                            <span class="hero__meta-label">Sunrise</span>
-                            <span class="hero__meta-value">{{ current_row.sunrise }}</span>
-                        </div>
-                    </div>
+	                    <div class="hero__meta-row">
+	                        <div class="hero__meta-item">
+	                            <span class="hero__meta-label"><span class="inline-icon" aria-hidden="true">🌙</span>Hijri Date</span>
+	                            <span class="hero__meta-value">{{ current_row.hijri_day }} {{ current_row.hijri_month }}</span>
+	                        </div>
+	                        <div class="hero__meta-item">
+	                            <span class="hero__meta-label"><span class="inline-icon" aria-hidden="true">☀️</span>Sunrise</span>
+	                            <span class="hero__meta-value">{{ current_row.sunrise }}</span>
+	                        </div>
+	                    </div>
                 </div>
 
                 <div class="hero__actions">
@@ -707,7 +774,10 @@
                     <h2 class="hadeeth-panel__title">{{ daily_hadeeth.title }}</h2>
                 </div>
 
-                <p class="hadeeth-panel__text">{{ daily_hadeeth.text }}</p>
+                <div class="hadeeth-panel__body">
+                    <p class="hadeeth-panel__text hadeeth-panel__text--arabic" lang="ar">{{ daily_hadeeth.arabicText }}</p>
+                    <p class="hadeeth-panel__text hadeeth-panel__text--english">{{ daily_hadeeth.text }}</p>
+                </div>
 
                 <p class="hadeeth-panel__reference">{{ daily_hadeeth.reference }}</p>
             </aside>
@@ -805,17 +875,80 @@
                 </table>
             </div>
 
-            <p class="note" id="notes">
-                Prayer times are taken from the published Wright Street monthly timetable. The timetable is an approximate guide and should be treated in line with the source masjid notes.
-            </p>
-        </section>
+	            <p class="note" id="notes">
+	                Prayer times are taken from the published Wright Street monthly timetable. The timetable is an approximate guide and should be treated in line with the source masjid notes.
+	            </p>
+
+	            <a class="back-to-top" href="#today"><span aria-hidden="true">↑</span>Back to top</a>
+	        </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="site-footer__inner">
-            <span>The Salafi Masjid, Wright Street</span>
-            <span>Small Heath, Birmingham B10 9SP</span>
-        </div>
-    </footer>
-</body>
-</html>
+	    <footer class="site-footer">
+	        <div class="site-footer__inner">
+	            <span>The Salafi Masjid, Wright Street</span>
+	            <span>Small Heath, Birmingham B10 9SP</span>
+	        </div>
+	    </footer>
+
+	    <script>
+	        const countdownElement = document.querySelector('[data-next-prayer-countdown]');
+	        const currentTimeElement = document.querySelector('[data-current-time]');
+
+	        function updateCurrentTime() {
+	            if (!currentTimeElement) {
+	                return;
+	            }
+
+	            currentTimeElement.textContent = `Current time ${new Date().toLocaleTimeString([], {
+	                hour: '2-digit',
+	                minute: '2-digit',
+	                second: '2-digit'
+	            })}`;
+	        }
+
+	        if (countdownElement) {
+	            const [hours, minutes] = countdownElement.dataset.nextPrayerTime.split(':').map(Number);
+	            const prayerName = countdownElement.dataset.nextPrayerName;
+	            const hasValidTime = Number.isFinite(hours) && Number.isFinite(minutes);
+
+	            if (!hasValidTime) {
+	                countdownElement.textContent = '';
+	            } else {
+	                const afternoonPrayers = ['Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+	                const targetHours = afternoonPrayers.includes(prayerName) && hours < 12
+	                    ? hours + 12
+	                    : hours;
+	                const targetTime = new Date();
+	                targetTime.setHours(targetHours, minutes, 0, 0);
+
+	                if (targetTime <= new Date()) {
+	                    targetTime.setDate(targetTime.getDate() + 1);
+	                }
+
+	                function updateCountdown() {
+	                    const remainingMs = targetTime - new Date();
+
+	                    if (remainingMs <= 0) {
+	                        countdownElement.textContent = 'Prayer time has arrived';
+	                        return;
+	                    }
+
+	                    const totalSeconds = Math.floor(remainingMs / 1000);
+	                    const remainingHours = Math.floor(totalSeconds / 3600);
+	                    const remainingMinutes = Math.floor((totalSeconds % 3600) / 60);
+	                    const remainingSeconds = totalSeconds % 60;
+
+		                    countdownElement.textContent =
+		                        `${remainingHours}h ${remainingMinutes}m ${remainingSeconds}s until ${prayerName} jamaa'ah`;
+	                }
+
+	                updateCountdown();
+	                setInterval(updateCountdown, 1000);
+	            }
+	        }
+
+	        updateCurrentTime();
+	        setInterval(updateCurrentTime, 1000);
+	    </script>
+	</body>
+	</html>

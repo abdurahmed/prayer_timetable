@@ -5,7 +5,7 @@ import unicodedata
 import re
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = BASE_DIR / 'data'
+DATA_DIR = BASE_DIR / 'Data'
 
 # Define a mapping of normalized Hijri month names to their proper Unicode display versions
 HIJRI_MONTHS = {

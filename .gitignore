@@ -18,3 +18,12 @@ Scripts/test.ipynb
 
 # Flask cache/debug leftovers
 .instance/
+
+# Raw database dumps and local database files
+Data/raw/
+*.sql
+*.sqlite
+*.duckdb
+
+# Ignore the fetch_hadith script since its an API method concept and not part of the main pipeline
+Scripts/fetch_hadith.py

@@ -17,44 +17,6 @@ PRAYER_CARD_FIELDS = [
     ('Isha', 'isha_start', 'isha_jamaah')
 ]
 
-DAILY_HADEETHS = [
-    {
-        'title': 'Intentions',
-        'text': 'Actions are judged according to intentions.',
-        'reference': 'Bukhari and Muslim'
-    },
-    {
-        'title': 'Consistency',
-        'text': 'The most beloved deeds to Allah are those done consistently, even if they are small.',
-        'reference': 'Bukhari and Muslim'
-    },
-    {
-        'title': 'Good Character',
-        'text': 'The best of people are those with the best character.',
-        'reference': 'Tirmidhi'
-    },
-    {
-        'title': 'Kind Speech',
-        'text': 'Whoever believes in Allah and the Last Day should speak good or remain silent.',
-        'reference': 'Bukhari and Muslim'
-    },
-    {
-        'title': 'Brotherhood',
-        'text': 'None of you truly believes until he loves for his brother what he loves for himself.',
-        'reference': 'Bukhari and Muslim'
-    },
-    {
-        'title': 'Cleanliness',
-        'text': 'Purification is half of faith.',
-        'reference': 'Muslim'
-    },
-    {
-        'title': 'Ease',
-        'text': 'Make things easy and do not make them difficult.',
-        'reference': 'Bukhari and Muslim'
-    }
-]
-
 def parse_prayer_time(time_value, prayer_name):
     prayer_time = datetime.strptime(str(time_value).zfill(5), '%H:%M').time()
 
@@ -120,9 +82,22 @@ def get_timetable_title(prayer_timetable):
 
     return f"{gregorian_month} Prayer Timetable | {hijri_month}"
 
+def get_daily_hadeeth(todays_day):
+    hadith_path = DATA_DIR / 'hadiths.json'
 
-def get_daily_hadeeth(day_number):
-    return DAILY_HADEETHS[(day_number - 1) % len(DAILY_HADEETHS)]
+    with open(hadith_path, 'r', encoding='utf-8') as f:
+        hadiths = json.load(f)
+
+    index = (todays_day - 1) % len(hadiths)
+    hadith = hadiths[index]
+
+    return {
+        'index': index + 1,
+        'title': f"Hadith {index + 1}",
+        'text': hadith['englishText'],
+        'arabicText': hadith['arabicText'],
+        'reference': f"{hadith['collection'].title()} {hadith['hadithNumber']}"
+    }
 
 @app.route('/')
 def home():

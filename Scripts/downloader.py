@@ -1,8 +1,8 @@
 import requests
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent.parent # Get the parent directory of the current file (which is 'Scripts')
-DATA_DIR = BASE_DIR / 'data'
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / 'Data'
 
 def download_pdf(pdf_url, output_path = None):
     
@@ -11,16 +11,16 @@ def download_pdf(pdf_url, output_path = None):
     Returns the saved file path.
     '''
     
-    DATA_DIR.mkdir(parents=True, exist_ok=True) # Ensure the data directory exists. Parents=True allows the creation of parent directories if they don't exist, and exist_ok=True prevents an error if the directory already exists.
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
     
     if output_path is None:
-        output_path = DATA_DIR / 'latest_timetable.pdf' # Default output path
+        output_path = DATA_DIR / 'latest_timetable.pdf'
     
     response = requests.get(pdf_url, timeout=20)
     
     if response.status_code == 200:
         with open(output_path, 'wb') as f:
-            f.write(response.content) # Write the PDF content to a file
+            f.write(response.content)
         print(f"PDF downloaded successfully: {output_path}")
         return output_path
     else:
